@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Kalima">
+  <!-- Fondo transparente: solo la K roja (mismo estilo que el logo: trazos con extremos redondeados) -->
+  <g fill="none" stroke="#B80F25" stroke-linecap="round" stroke-linejoin="round" stroke-width="14">
+    <line x1="22" y1="18" x2="22" y2="82" />
+    <line x1="22" y1="50" x2="72" y2="22" />
+    <line x1="47" y1="36" x2="78" y2="82" />
+  </g>
+</svg>

@@ -1,0 +1,452 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Kalima Brand Colors - White & Burgundy (Granate) */
+    --background: 0 0% 100%;
+    --foreground: 345 80% 20%;
+
+    --card: 345 20% 98%;
+    --card-foreground: 345 80% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 345 80% 20%;
+
+    --primary: 345 80% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 345 15% 92%;
+    --secondary-foreground: 345 80% 25%;
+
+    --muted: 345 10% 90%;
+    --muted-foreground: 345 20% 45%;
+
+    --accent: 345 80% 35%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 345 20% 88%;
+    --input: 345 20% 88%;
+    --ring: 345 80% 35%;
+
+    --radius: 0.75rem;
+
+    /* Custom Design Tokens */
+    --granate: 345 80% 35%;
+    --granate-light: 345 60% 50%;
+    --granate-dark: 345 85% 18%;
+    --cream: 45 30% 97%;
+    --cream-dark: 45 20% 92%;
+    --cream-darker: 345 15% 88%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(345 80% 35%), hsl(345 85% 28%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(345 20% 98%));
+    --gradient-hero: linear-gradient(135deg, hsl(345 20% 98%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(345 15% 97%));
+    --gradient-mesh: radial-gradient(at 40% 20%, hsl(345 80% 35% / 0.08) 0px, transparent 50%), 
+                     radial-gradient(at 80% 0%, hsl(345 60% 50% / 0.06) 0px, transparent 50%),
+                     radial-gradient(at 0% 50%, hsl(345 80% 35% / 0.05) 0px, transparent 50%);
+    
+    /* Shadows */
+    --shadow-primary: 0 4px 30px hsl(345 80% 35% / 0.15);
+    --shadow-card: 0 10px 40px hsl(345 30% 20% / 0.08);
+    --shadow-glow: 0 0 60px hsl(345 80% 35% / 0.12);
+    --shadow-dramatic: 0 25px 80px -12px hsl(345 80% 25% / 0.25);
+    
+    /* Fonts */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Playfair Display', Georgia, serif;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 345 80% 20%;
+    --sidebar-primary: 345 80% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 345 15% 92%;
+    --sidebar-accent-foreground: 345 80% 25%;
+    --sidebar-border: 345 20% 88%;
+    --sidebar-ring: 345 80% 35%;
+  }
+
+  .dark {
+    --background: 345 80% 12%;
+    --foreground: 0 0% 98%;
+    --card: 345 70% 15%;
+    --card-foreground: 0 0% 98%;
+    --popover: 345 70% 15%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 345 60% 55%;
+    --primary-foreground: 345 80% 10%;
+    --secondary: 345 50% 22%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 345 40% 25%;
+    --muted-foreground: 345 20% 65%;
+    --accent: 345 60% 55%;
+    --accent-foreground: 345 80% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 345 40% 25%;
+    --input: 345 40% 25%;
+    --ring: 345 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    cursor: none !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  /* Show default cursor on touch devices */
+  @media (hover: none) and (pointer: coarse) {
+    * {
+      cursor: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+
+  .bg-gradient-card {
+    background-image: var(--gradient-card);
+  }
+
+  .shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glass {
+    @apply backdrop-blur-lg;
+    background: hsl(0 0% 100% / 0.9);
+  }
+
+  .border-granate {
+    border-color: hsl(var(--granate));
+  }
+
+  .text-granate {
+    color: hsl(var(--granate));
+  }
+
+  .bg-cream {
+    background-color: hsl(var(--cream));
+  }
+
+  .bg-cream-dark {
+    background-color: hsl(var(--cream-dark));
+  }
+
+  .bg-mesh {
+    background-image: var(--gradient-mesh);
+  }
+
+  .shadow-dramatic {
+    box-shadow: var(--shadow-dramatic);
+  }
+
+  /* Text stroke effect */
+  .text-stroke {
+    -webkit-text-stroke: 1px hsl(var(--primary));
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-stroke:hover {
+    -webkit-text-fill-color: hsl(var(--primary));
+  }
+
+  /* Marquee animation */
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .marquee-content {
+    display: flex;
+    animation: marquee 30s linear infinite;
+  }
+
+  .marquee:hover .marquee-content {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Decorative line */
+  .decorative-line {
+    position: relative;
+  }
+
+  .decorative-line::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 60px;
+    height: 3px;
+    background: hsl(var(--primary));
+  }
+
+  /* Modern card with gradient border */
+  .card-modern {
+    position: relative;
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+  }
+
+  .card-modern::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.3), transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* Clip path for modern shapes */
+  .clip-diagonal {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+  }
+
+  .clip-slant {
+    clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 95%);
+  }
+}
+
+@layer utilities {
+  /* Fade animations - triggered by scroll */
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulseSlow 3s ease-in-out infinite;
+  }
+
+  .animate-bounce-subtle {
+    animation: bounceSubtle 2s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2.5s linear infinite;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.1), transparent);
+    background-size: 200% 100%;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  /* Hero title animation */
+  .animate-hero-title {
+    animation: heroTitle 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes heroTitle {
+    0% {
+      opacity: 0;
+      transform: scale(0.7) translateY(30px);
+      filter: blur(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Hover effects */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .hover-glow {
+    transition: box-shadow 0.3s ease;
+  }
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .hover-scale {
+    transition: transform 0.3s ease;
+  }
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+
+  /* Underline animation for links */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background: hsl(var(--primary));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes pulseSlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  @keyframes bounceSubtle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 20px hsl(var(--primary) / 0.2); }
+    to { box-shadow: 0 0 40px hsl(var(--primary) / 0.4); }
+  }
+
+  /* Stagger delays */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+  .stagger-7 { animation-delay: 0.7s; }
+  .stagger-8 { animation-delay: 0.8s; }
+}
